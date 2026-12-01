@@ -11,10 +11,10 @@ name = "advent"
 basic_profiler = []
 
 [dependencies]
-ureq = "3.1"
+ureq = "3.5"
 ahash = "0.8"
 ring = "0.17"
-base64 = "0.22.1"
+base64 = "0.23"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 perf-event = "0.4"

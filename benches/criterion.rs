@@ -1,7 +1,7 @@
-use criterion::{criterion_group, criterion_main, Criterion, PlottingBackend};
+use criterion::{Criterion, PlottingBackend, criterion_group, criterion_main};
 
-use advent::solutions::{self, SolutionCollection};
 use advent::Input;
+use advent::solutions::{self, SolutionCollection};
 
 pub fn all_years(c: &mut Criterion) {
     let input = Input::new();
@@ -12,6 +12,7 @@ pub fn all_years(c: &mut Criterion) {
     do_bench(c, &input, 2023, solutions::days_2023());
     do_bench(c, &input, 2024, solutions::days_2024());
     do_bench(c, &input, 2025, solutions::days_2025());
+    do_bench(c, &input, 2026, solutions::days_2026());
 }
 
 fn do_bench(c: &mut Criterion, input: &Input, year: u32, days: SolutionCollection) {

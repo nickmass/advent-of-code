@@ -3,8 +3,8 @@ use ahash::AHashMap as HashMap;
 use std::io::Write;
 use std::time::Duration;
 
-use advent::solutions::{self, Solution, SolutionCollection};
 pub use advent::Input;
+use advent::solutions::{self, Solution, SolutionCollection};
 
 mod downloader;
 mod profiler;
@@ -12,7 +12,7 @@ mod profiler;
 use downloader::InputDownloader;
 pub use profiler::{Metrics, Profiler};
 
-const DEFAULT_EVENT: u32 = 2025;
+const DEFAULT_EVENT: u32 = 2026;
 
 enum EventSelection {
     Specific(u32),
@@ -28,6 +28,7 @@ fn main() {
         (2023, solutions::days_2023()),
         (2024, solutions::days_2024()),
         (2025, solutions::days_2025()),
+        (2026, solutions::days_2026()),
     ]
     .into_iter()
     .collect();
