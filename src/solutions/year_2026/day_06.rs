@@ -42,7 +42,7 @@ fn solve_part_two(input: &str, mapping: [(isize, isize); 3], target: u32) -> Coo
 
 struct Line {
     id: u32,
-    neighbors: SmallVec<4, u32>,
+    neighbors: ArrayVec<4, u32>,
 }
 
 impl Line {
@@ -70,10 +70,10 @@ impl Grid {
 
         for line in entries {
             for neighbor in line.neighbors.iter() {
-                let sub_entry = connections.entry(*neighbor).or_insert(SmallVec::new());
+                let sub_entry = connections.entry(*neighbor).or_insert(ArrayVec::new());
                 sub_entry.push(line.id);
             }
-            let main_entry = connections.entry(line.id).or_insert(SmallVec::new());
+            let main_entry = connections.entry(line.id).or_insert(ArrayVec::new());
             main_entry.extend(line.neighbors.iter().copied());
         }
 
@@ -85,7 +85,7 @@ impl Grid {
         grid
     }
 
-    fn fill(&mut self, connections: &HashMap<u32, SmallVec<4, u32>>) {
+    fn fill(&mut self, connections: &HashMap<u32, ArrayVec<4, u32>>) {
         let mut filled = HashSet::new();
         let mut top_left = None;
         for (id, n) in connections.iter() {
@@ -129,7 +129,7 @@ impl Grid {
 
     fn fill_edge(
         &mut self,
-        connections: &HashMap<u32, SmallVec<4, u32>>,
+        connections: &HashMap<u32, ArrayVec<4, u32>>,
         filled: &mut HashSet<u32>,
         x_range: std::ops::Range<isize>,
         y_range: std::ops::Range<isize>,
@@ -204,12 +204,12 @@ impl Grid {
     }
 }
 
-struct SmallVec<const N: usize, T> {
+struct ArrayVec<const N: usize, T> {
     items: [T; N],
     len: usize,
 }
 
-impl<const N: usize, T: Copy + Default> SmallVec<N, T> {
+impl<const N: usize, T: Copy + Default> ArrayVec<N, T> {
     fn new() -> Self {
         let items = [T::default(); N];
         let len = 0;
@@ -237,9 +237,9 @@ impl<const N: usize, T: Copy + Default> SmallVec<N, T> {
     }
 }
 
-impl<const N: usize, T: Copy + Default> FromIterator<T> for SmallVec<N, T> {
+impl<const N: usize, T: Copy + Default> FromIterator<T> for ArrayVec<N, T> {
     fn from_iter<I: IntoIterator<Item = T>>(iter: I) -> Self {
-        let mut vec = SmallVec::new();
+        let mut vec = ArrayVec::new();
         for i in iter {
             vec.push(i)
         }
@@ -299,9 +299,10 @@ impl GridIdx for VertFlip {
 struct Rotate(Box<dyn GridIdx>);
 impl GridIdx for Rotate {
     fn coords(&self, x: isize, y: isize, edge_len: isize) -> (isize, isize) {
-        let temp = y;
+        let edge = edge_len - 1;
+        let temp = edge - y;
         let y = x;
-        let x = edge_len - (temp + 1);
+        let x = temp;
         self.0.coords(x, y, edge_len)
     }
 }
