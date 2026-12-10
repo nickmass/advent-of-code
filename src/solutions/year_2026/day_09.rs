@@ -446,10 +446,10 @@ impl Connections {
 
     fn add_forced(&mut self, rel_point: Point) {
         let b = match rel_point {
-            Point(0, -1) => Connections::UP,
-            Point(0, 1) => Connections::DOWN,
-            Point(-1, 0) => Connections::LEFT,
-            Point(1, 0) => Connections::RIGHT,
+            Point::UP => Connections::UP,
+            Point::DOWN => Connections::DOWN,
+            Point::LEFT => Connections::LEFT,
+            Point::RIGHT => Connections::RIGHT,
             _ => Connections::NONE,
         };
 
@@ -458,10 +458,10 @@ impl Connections {
 
     fn add_potential(&mut self, rel_point: Point) {
         let b = match rel_point {
-            Point(0, -1) => Connections::UP,
-            Point(0, 1) => Connections::DOWN,
-            Point(-1, 0) => Connections::LEFT,
-            Point(1, 0) => Connections::RIGHT,
+            Point::UP => Connections::UP,
+            Point::DOWN => Connections::DOWN,
+            Point::LEFT => Connections::LEFT,
+            Point::RIGHT => Connections::RIGHT,
             _ => Connections::NONE,
         };
 
