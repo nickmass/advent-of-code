@@ -9,4 +9,5 @@ super::declare_days! {
     day_08: 8,
     day_09: 9,
     day_10: 10,
+    day_11: 11,
 }
