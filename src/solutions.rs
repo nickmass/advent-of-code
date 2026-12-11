@@ -16,6 +16,25 @@ pub use year_2024::days as days_2024;
 pub use year_2025::days as days_2025;
 pub use year_2026::days as days_2026;
 
+macro_rules! declare_days {
+    ($($name:ident: $num:literal),* $(,)?) => {
+        use crate::solutions::SolutionCollection;
+
+        $(
+            mod $name;
+        )*
+
+
+        pub fn days() -> SolutionCollection {
+            SolutionCollection::new()
+            $(
+                .add($num, $name::part_one, $name::part_two)
+            )*
+        }
+    };
+}
+pub(self) use declare_days;
+
 pub type SolutionFunc = Box<dyn Fn(&str) -> Box<dyn std::fmt::Display>>;
 
 pub struct Solution {
