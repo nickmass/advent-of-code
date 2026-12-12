@@ -18,7 +18,7 @@ pub fn part_two(input: &str) -> usize {
     // this is very memory intensive and the SPLIT point constant might be input dependent,
     // changing it by 1 or 2 in either direction could cause panics to prevent it from using
     // all system memory
-    solve_part_two::<97>(input)
+    solve_part_two::<98>(input)
 }
 
 fn solve_part_two<const SPLIT: usize>(input: &str) -> usize {
@@ -30,8 +30,6 @@ fn solve_part_two<const SPLIT: usize>(input: &str) -> usize {
         .lines()
         .filter_map(|l| l.parse::<Line>().ok())
         .collect();
-
-    let split_line = SPLIT;
 
     for (idx, line) in lines.iter().enumerate() {
         for r in ranges.drain(..) {
@@ -46,7 +44,7 @@ fn solve_part_two<const SPLIT: usize>(input: &str) -> usize {
             }
         }
 
-        if next_ranges.len() > 1024 * 1024 * 160 {
+        if next_ranges.len() > 1024 * 1024 * 128 {
             panic!("forward search overflow");
         }
 
@@ -63,7 +61,7 @@ fn solve_part_two<const SPLIT: usize>(input: &str) -> usize {
 
     for (idx, line) in lines.iter().rev().enumerate() {
         let idx = lines.len() - (idx + 1);
-        if idx <= split_line {
+        if idx <= SPLIT {
             break;
         }
 
@@ -78,7 +76,7 @@ fn solve_part_two<const SPLIT: usize>(input: &str) -> usize {
             }
         }
 
-        if next_options.len() > 1024 * 1024 * 20 {
+        if next_options.len() > 1024 * 1024 * 32 {
             panic!("reverse search overflow");
         }
 

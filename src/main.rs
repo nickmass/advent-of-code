@@ -261,10 +261,10 @@ fn usage() {
 Arguments:
 
 	[EVENT]
-		Limit to solutions from a speific year, defaults to most recent year, 'all' will execute all events.
+		Limit to solutions from a specific year, defaults to most recent year, 'all' will execute all events.
 
 	[DAY]...
-		Only execute specified days within the choosen event.
+		Only execute specified days within the chosen event.
 
 Options:
 
